@@ -482,7 +482,19 @@ const hhfPreviewValue=document.getElementById("hhfPreviewValue");
 
 const DIVISIONS={
   IPSC:["Open","Standard","Production","Production Optics","Classic","Revolver","PCC","Optics"],
-  USPSA:["Open","Carry Optics","Limited Optics","Limited","Production","Single Stack","Revolver","PCC"]
+  USPSA:[
+    "Open",
+    "Carry Optics",
+    "Limited Optics",
+    "Limited",
+    "Limited 10",
+    "Production",
+    "Production Optics",
+    "Single Stack",
+    "Revolver",
+    "PCC",
+    "PCC Optics"
+  ]
 };
 
 function selectedClassifier(){
@@ -1019,7 +1031,12 @@ if(!division||!comp||!feat)return;
 
 let comps=[...new Set(classifiers.flatMap((c,i)=>md(c,i).competencies))].sort();
 let feats=[...new Set(classifiers.flatMap((c,i)=>md(c,i).features))].sort();
-let divisions=[...new Set(results.map(r=>String(r.division||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+// Mantém as divisões disponíveis nos filtros mesmo antes do primeiro resultado.
+let divisions=[...new Set([
+  ...DIVISIONS.IPSC,
+  ...DIVISIONS.USPSA,
+  ...results.map(r=>String(r.division||"").trim()).filter(Boolean)
+])].sort((a,b)=>a.localeCompare(b,"pt-BR"));
 division.innerHTML='<option value="">Todas as divisões</option>';
 divisions.forEach(x=>{let o=document.createElement("option");o.value=x;o.textContent=x;division.appendChild(o);});
 
